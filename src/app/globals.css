@@ -54,7 +54,8 @@ html[data-theme="light"] .hover\:text-white:hover {
 }
 
 html[data-theme="light"] .bg-\(--accent\).text-\[\#111524\],
-html[data-theme="light"] .bg-\(--accent-cyan\).text-\[\#111524\] {
+html[data-theme="light"] .bg-\(--accent-cyan\).text-\[\#111524\],
+html[data-theme="light"] .hover\:bg-\(--accent\):hover {
   color: #ffffff;
 }
 
