@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ShieldCheck } from 'lucide-react'
+import { Command } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import './globals.css'
 
@@ -22,8 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-30 border-b border-(--border) bg-(--bg)/90 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
             <Link href="/pricing" className="flex items-center gap-2.5 font-semibold tracking-tight">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-(--accent)/15 text-(--accent) ring-1 ring-(--accent)/30">
-                <ShieldCheck className="size-4" />
+              <span className="flex size-8 items-center justify-center rounded-lg bg-(--accent) text-[#111524] shadow-xs">
+                <Command className="size-4" />
               </span>
               <span className="text-sm text-(--fg)">Slack EI</span>
               <span className="rounded-full border border-(--border) bg-(--surface) px-2 py-0.5 text-[10px] font-medium text-(--fg-muted)">
