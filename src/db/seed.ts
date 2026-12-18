@@ -1,5 +1,7 @@
-import 'dotenv/config'
+import { config } from 'dotenv'
 import { appReleasesTable, getDb } from './index'
+
+config({ path: ['.env.local', '.env'] })
 
 async function main() {
   const db = getDb()

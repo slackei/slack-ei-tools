@@ -84,12 +84,15 @@ export async function sendLicenseFulfillmentEmail(params: {
   }
 
   const from = process.env.EMAIL_FROM?.trim() || 'Slack EI <licenses@slackei.com>'
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from,
     to: params.to,
     subject,
     html
   })
+  if (error) {
+    throw new Error(`Resend failed to send license email (${error.name}): ${error.message}`)
+  }
 }
 
 export async function sendLoginOtpEmail(params: {
@@ -135,10 +138,13 @@ export async function sendLoginOtpEmail(params: {
   }
 
   const from = process.env.EMAIL_FROM?.trim() || 'Slack EI <licenses@slackei.com>'
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from,
     to: params.to,
     subject,
     html
   })
+  if (error) {
+    throw new Error(`Resend failed to send OTP email (${error.name}): ${error.message}`)
+  }
 }

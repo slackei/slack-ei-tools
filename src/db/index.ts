@@ -8,13 +8,16 @@ const globalForDb = globalThis as unknown as {
 
 function getPool(): Pool {
   if (!globalForDb.pgPool) {
-    const connectionString = process.env.DATABASE_URL
+    const connectionString = process.env.DATABASE_URL?.trim()
     if (!connectionString) {
       throw new Error('DATABASE_URL environment variable is not set')
     }
+    const isServerless = Boolean(process.env.VERCEL)
     globalForDb.pgPool = new Pool({
       connectionString,
-      max: 10
+      max: isServerless ? 2 : 10,
+      idleTimeoutMillis: isServerless ? 15_000 : 30_000,
+      connectionTimeoutMillis: 10_000
     })
   }
   return globalForDb.pgPool
