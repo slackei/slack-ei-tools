@@ -25,8 +25,8 @@ import {
 } from 'lucide-react'
 import type { PortalLicenseDto, PortalSummaryDto } from '@/lib/license/portal'
 
-const UPGRADE_PRO_PRICE = process.env.NEXT_PUBLIC_PRICE_UPGRADE_PRO_DISPLAY || '$50'
-const RENEW_BASIC_PRICE = process.env.NEXT_PUBLIC_PRICE_RENEW_BASIC_DISPLAY || '$15'
+const UPGRADE_PRO_PRICE = process.env.NEXT_PUBLIC_PRICE_UPGRADE_PRO_DISPLAY || '$40'
+const RENEW_BASIC_PRICE = process.env.NEXT_PUBLIC_PRICE_RENEW_BASIC_DISPLAY || '$19'
 const RENEW_PRO_PRICE = process.env.NEXT_PUBLIC_PRICE_RENEW_PRO_DISPLAY || '$39'
 
 function maskKey(key: string): string {

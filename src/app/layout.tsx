@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ShieldCheck } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -9,9 +10,14 @@ export const metadata: Metadata = {
     'Perpetual local-first Slack Export & Import desktop workbench. Purchase Basic or Pro licenses, manage devices, and download invoices.'
 }
 
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('slack-ei-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}})();`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen antialiased">
         <header className="sticky top-0 z-30 border-b border-(--border) bg-(--bg)/90 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
@@ -25,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
 
-            <nav className="flex items-center gap-5 text-xs font-medium text-(--fg-muted)">
+            <nav className="flex items-center gap-4 text-xs font-medium text-(--fg-muted)">
               <Link href="/pricing" className="transition-colors hover:text-(--fg)">
                 Pricing
               </Link>
@@ -35,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               >
                 Customer Portal
               </Link>
+              <ThemeToggle />
             </nav>
           </div>
         </header>

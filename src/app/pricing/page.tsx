@@ -4,7 +4,7 @@ import * as React from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Check, Crown, Loader2, ShieldCheck, Sparkles } from 'lucide-react'
 
-const BASIC_PRICE = process.env.NEXT_PUBLIC_PRICE_BASIC_DISPLAY || '$29'
+const BASIC_PRICE = process.env.NEXT_PUBLIC_PRICE_BASIC_DISPLAY || '$39'
 const PRO_PRICE = process.env.NEXT_PUBLIC_PRICE_PRO_DISPLAY || '$79'
 
 interface PlanCard {

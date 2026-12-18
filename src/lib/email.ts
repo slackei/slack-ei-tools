@@ -49,7 +49,7 @@ export async function sendLicenseFulfillmentEmail(params: {
       </div>
 
       <p>
-        <a href="${deepLinkUrl}" style="display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px;">
+        <a href="${deepLinkUrl}" style="display: inline-block; background: #5b3ba6; color: #ffffff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px;">
           Open Slack EI &amp; Activate
         </a>
         &nbsp;&nbsp;
@@ -113,7 +113,7 @@ export async function sendLoginOtpEmail(params: {
       </div>
 
       <p style="text-align: center;">
-        <a href="${params.magicLinkUrl}" style="display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 8px;">
+        <a href="${params.magicLinkUrl}" style="display: inline-block; background: #5b3ba6; color: #ffffff; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 8px;">
           Sign In Instantly via Magic Link
         </a>
       </p>
