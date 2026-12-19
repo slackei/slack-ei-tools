@@ -58,6 +58,17 @@ export async function POST(
     )
   }
 
+  if (parsed.data.action === 'upgrade_pro' && license.updatesUntil.getTime() <= Date.now()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          'Your Basic updates window has expired. Renew 1-year updates first to unlock the $40 Pro upgrade, or purchase a new Pro license.'
+      },
+      { status: 400 }
+    )
+  }
+
   try {
     const session = await createLicenseActionCheckoutSession({
       action: parsed.data.action,

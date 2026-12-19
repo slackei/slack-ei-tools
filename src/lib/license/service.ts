@@ -417,8 +417,20 @@ export async function fulfillCheckoutSession(
         throw new Error(`Target license not found for ${orderType}: ${session.metadata.license_id}`)
       }
 
-      const baseDate = existingLic.updatesUntil > now ? existingLic.updatesUntil : now
-      const nextUpdatesUntil = addOneYear(baseDate)
+      let nextUpdatesUntil: Date
+      if (orderType === 'upgrade_pro') {
+        // Basic -> Pro upgrade: guarantee at least 1 full year of updates from upgrade date,
+        // without stacking +1 year on top of existing remaining time.
+        const oneYearFromNow = addOneYear(now)
+        nextUpdatesUntil =
+          existingLic.updatesUntil.getTime() > oneYearFromNow.getTime()
+            ? existingLic.updatesUntil
+            : oneYearFromNow
+      } else {
+        // Annual updates renewal: extend +1 year from current updatesUntil if active, or from now if expired.
+        const baseDate = existingLic.updatesUntil > now ? existingLic.updatesUntil : now
+        nextUpdatesUntil = addOneYear(baseDate)
+      }
       const nextEdition: PaidEdition = orderType === 'upgrade_pro' ? 'pro' : existingLic.edition
 
       ;[licenseRecord] = await tx

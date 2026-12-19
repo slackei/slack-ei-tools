@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 const ORDER_LABELS: Record<string, string> = {
   new_basic: 'Thread EI Basic (Perpetual + 1Y Updates)',
   new_pro: 'Thread EI Pro (Perpetual + 1Y Updates)',
-  upgrade_pro: 'Upgrade Basic → Pro (+1Y Updates)',
+  upgrade_pro: 'Upgrade Basic → Pro (1Y Updates from Upgrade)',
   renew_updates: '1-Year Free Updates Renewal'
 }
 

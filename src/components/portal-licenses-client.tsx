@@ -342,35 +342,51 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
 
                   {/* Upgrade / Renew Actions */}
                   {lic.status === 'active' && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      {lic.edition === 'basic' && (
+                    <div className="flex flex-col items-start gap-1.5 sm:items-end">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {lic.edition === 'basic' && (
+                          <button
+                            type="button"
+                            disabled={busyAction !== null || lic.updatesExpired}
+                            title={
+                              lic.updatesExpired
+                                ? 'Renew 1-year updates first to unlock the $40 Pro upgrade'
+                                : 'Upgrade to Pro and reset your updates window to a full 1 year from today'
+                            }
+                            onClick={() => void handleStartCheckoutAction(lic.id, 'upgrade_pro')}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-(--accent) px-3.5 py-2 text-xs font-semibold text-[#111524] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            {busyAction === `upgrade_pro:${lic.id}` ? (
+                              <Loader2 className="size-3.5 animate-spin" />
+                            ) : (
+                              <Crown className="size-3.5" />
+                            )}
+                            Upgrade to Pro ({UPGRADE_PRO_PRICE})
+                          </button>
+                        )}
                         <button
                           type="button"
                           disabled={busyAction !== null}
-                          onClick={() => void handleStartCheckoutAction(lic.id, 'upgrade_pro')}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-(--accent) px-3.5 py-2 text-xs font-semibold text-[#111524] transition-opacity hover:opacity-90 disabled:opacity-60"
+                          onClick={() => void handleStartCheckoutAction(lic.id, 'renew_updates')}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border) bg-(--bg) px-3.5 py-2 text-xs font-medium text-white hover:border-(--accent)/60 disabled:opacity-60"
                         >
-                          {busyAction === `upgrade_pro:${lic.id}` ? (
+                          {busyAction === `renew_updates:${lic.id}` ? (
                             <Loader2 className="size-3.5 animate-spin" />
                           ) : (
-                            <Crown className="size-3.5" />
+                            <RefreshCw className="size-3.5" />
                           )}
-                          Upgrade to Pro ({UPGRADE_PRO_PRICE})
+                          Renew +1Y Updates ({renewPrice})
                         </button>
+                      </div>
+                      {lic.edition === 'basic' && lic.updatesExpired && (
+                        <span className="text-[11px] text-amber-300/90">
+                          Renew updates first to unlock {UPGRADE_PRO_PRICE} Pro upgrade, or{' '}
+                          <Link href="/pricing?edition=pro" className="underline hover:text-white">
+                            buy Pro directly
+                          </Link>
+                          .
+                        </span>
                       )}
-                      <button
-                        type="button"
-                        disabled={busyAction !== null}
-                        onClick={() => void handleStartCheckoutAction(lic.id, 'renew_updates')}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border) bg-(--bg) px-3.5 py-2 text-xs font-medium text-white hover:border-(--accent)/60 disabled:opacity-60"
-                      >
-                        {busyAction === `renew_updates:${lic.id}` ? (
-                          <Loader2 className="size-3.5 animate-spin" />
-                        ) : (
-                          <RefreshCw className="size-3.5" />
-                        )}
-                        Renew +1Y Updates ({renewPrice})
-                      </button>
                     </div>
                   )}
                 </div>
