@@ -11,10 +11,10 @@ const offlineTokenSchema = z.object({
   machineId: z
     .string()
     .trim()
-    .min(16, 'Please paste the full 64-character Device Fingerprint from Slack EI')
+    .min(16, 'Please paste the full 64-character Device Fingerprint from Thread EI')
     .max(128)
     .regex(/^[a-fA-F0-9_-]+$/, 'Device Fingerprint must contain only valid hex/alphanumeric characters'),
-  appVersion: z.string().trim().min(1, 'Please choose or enter your Slack EI version').max(32),
+  appVersion: z.string().trim().min(1, 'Please choose or enter your Thread EI version').max(32),
   deviceLabel: z.string().max(80).optional()
 })
 

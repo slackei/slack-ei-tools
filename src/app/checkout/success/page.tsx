@@ -76,7 +76,7 @@ function CheckoutSuccessContent() {
     return (
       <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-2xl border border-(--border) bg-(--surface) p-10 text-center">
         <Loader2 className="size-8 animate-spin text-(--accent)" />
-        <h1 className="text-lg font-semibold text-white">Finalizing your Slack EI license...</h1>
+        <h1 className="text-lg font-semibold text-white">Finalizing your Thread EI license...</h1>
         <p className="text-xs text-(--fg-muted)">
           Confirming payment with Stripe and issuing your license key.
         </p>
@@ -105,7 +105,7 @@ function CheckoutSuccessContent() {
     )
   }
 
-  const deepLinkUrl = `slackei://activate?key=${encodeURIComponent(data.licenseKey)}`
+  const deepLinkUrl = `threadei://activate?key=${encodeURIComponent(data.licenseKey)}`
   const editionLabel = data.edition === 'pro' ? 'Pro' : 'Basic'
   const updatesDate = data.updatesUntil ? data.updatesUntil.slice(0, 10) : ''
 
@@ -117,7 +117,7 @@ function CheckoutSuccessContent() {
         </div>
         <div className="space-y-1">
           <h1 className="text-xl font-bold text-white">
-            Payment Confirmed — Slack EI {editionLabel} Ready!
+            Payment Confirmed — Thread EI {editionLabel} Ready!
           </h1>
           <p className="text-xs text-(--fg-muted)">
             A copy of your license key and receipt has been sent to{' '}
@@ -156,7 +156,7 @@ function CheckoutSuccessContent() {
           className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-(--accent) px-4 py-2.5 text-xs font-semibold text-[#111524] transition-opacity hover:opacity-90"
         >
           <ExternalLink className="size-3.5" />
-          Open Slack EI &amp; Activate
+          Open Thread EI &amp; Activate
         </a>
 
         <Link

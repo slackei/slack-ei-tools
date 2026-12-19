@@ -7,8 +7,8 @@ import { PortalHeader } from '@/components/portal-header'
 export const dynamic = 'force-dynamic'
 
 const ORDER_LABELS: Record<string, string> = {
-  new_basic: 'Slack EI Basic (Perpetual + 1Y Updates)',
-  new_pro: 'Slack EI Pro (Perpetual + 1Y Updates)',
+  new_basic: 'Thread EI Basic (Perpetual + 1Y Updates)',
+  new_pro: 'Thread EI Pro (Perpetual + 1Y Updates)',
   upgrade_pro: 'Upgrade Basic → Pro (+1Y Updates)',
   renew_updates: '1-Year Free Updates Renewal'
 }

@@ -19,21 +19,21 @@ export async function sendLicenseFulfillmentEmail(params: {
 }): Promise<void> {
   const baseUrl = getAppBaseUrl()
   const portalUrl = `${baseUrl}/portal`
-  const deepLinkUrl = `slackei://activate?key=${encodeURIComponent(params.licenseKey)}`
+  const deepLinkUrl = `threadei://activate?key=${encodeURIComponent(params.licenseKey)}`
   const editionLabel = params.edition === 'pro' ? 'Pro' : 'Basic'
   const updatesDateStr = params.updatesUntil.toISOString().slice(0, 10)
 
   const subjectMap: Record<OrderType, string> = {
-    new_basic: 'Your Slack EI Basic License Key',
-    new_pro: 'Your Slack EI Pro License Key',
-    upgrade_pro: 'Your Slack EI License Has Been Upgraded to Pro',
-    renew_updates: `Your Slack EI ${editionLabel} 1-Year Updates Package Is Active`
+    new_basic: 'Your Thread EI Basic License Key',
+    new_pro: 'Your Thread EI Pro License Key',
+    upgrade_pro: 'Your Thread EI License Has Been Upgraded to Pro',
+    renew_updates: `Your Thread EI ${editionLabel} 1-Year Updates Package Is Active`
   }
 
   const subject = subjectMap[params.orderType]
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; color: #111827; line-height: 1.6;">
-      <h2 style="margin-bottom: 8px;">Thank you for choosing Slack EI ${editionLabel}!</h2>
+      <h2 style="margin-bottom: 8px;">Thank you for choosing Thread EI ${editionLabel}!</h2>
       <p style="color: #4b5563; margin-top: 0;">
         ${params.customerName ? `Hi ${params.customerName},` : 'Hello,'} your license is ready to use immediately.
       </p>
@@ -50,7 +50,7 @@ export async function sendLicenseFulfillmentEmail(params: {
 
       <p>
         <a href="${deepLinkUrl}" style="display: inline-block; background: #5b3ba6; color: #ffffff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px;">
-          Open Slack EI &amp; Activate
+          Open Thread EI &amp; Activate
         </a>
         &nbsp;&nbsp;
         <a href="${portalUrl}" style="display: inline-block; border: 1px solid #d1d5db; color: #111827; text-decoration: none; font-weight: 500; padding: 10px 16px; border-radius: 8px;">
@@ -65,7 +65,7 @@ export async function sendLicenseFulfillmentEmail(params: {
       }
 
       <p style="font-size: 12px; color: #6b7280; margin-top: 24px;">
-        Tip: You can also copy and paste your License Key directly inside Slack EI → Configuration → Plan &amp; License.
+        Tip: You can also copy and paste your License Key directly inside Thread EI → Configuration → Plan &amp; License.
         To manage device bindings or generate an offline certificate for air-gapped machines, sign in anytime at <a href="${portalUrl}">${portalUrl}</a> using this email address.
       </p>
     </div>
@@ -83,7 +83,7 @@ export async function sendLicenseFulfillmentEmail(params: {
     return
   }
 
-  const from = process.env.EMAIL_FROM?.trim() || 'Slack EI <licenses@slackei.com>'
+  const from = process.env.EMAIL_FROM?.trim() || 'Thread EI <licenses@threadei.com>'
   const { error } = await resend.emails.send({
     from,
     to: params.to,
@@ -100,10 +100,10 @@ export async function sendLoginOtpEmail(params: {
   otpCode: string
   magicLinkUrl: string
 }): Promise<void> {
-  const subject = `${params.otpCode} is your Slack EI Portal login code`
+  const subject = `${params.otpCode} is your Thread EI Portal login code`
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; color: #111827; line-height: 1.6;">
-      <h2 style="margin-bottom: 8px;">Sign in to Slack EI Customer Portal</h2>
+      <h2 style="margin-bottom: 8px;">Sign in to Thread EI Customer Portal</h2>
       <p style="color: #4b5563; margin-top: 0;">
         Enter the 6-digit verification code below or click the magic link. Both expire in 15 minutes.
       </p>
@@ -137,7 +137,7 @@ export async function sendLoginOtpEmail(params: {
     return
   }
 
-  const from = process.env.EMAIL_FROM?.trim() || 'Slack EI <licenses@slackei.com>'
+  const from = process.env.EMAIL_FROM?.trim() || 'Thread EI <licenses@threadei.com>'
   const { error } = await resend.emails.send({
     from,
     to: params.to,

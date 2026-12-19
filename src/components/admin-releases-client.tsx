@@ -143,7 +143,7 @@ export function AdminReleasesClient({ initialReleases }: { initialReleases: Rele
             Set <code className="text-(--fg)">ADMIN_RELEASE_CI_TOKEN</code> in your server env and
             call this endpoint automatically on release tags:
           </p>
-          <pre className="mt-3 overflow-x-auto rounded-lg border border-(--border) bg-(--bg) p-3 font-mono text-[10px] leading-relaxed text-(--fg)">{`curl -X POST https://slackei.com/api/admin/releases \\
+          <pre className="mt-3 overflow-x-auto rounded-lg border border-(--border) bg-(--bg) p-3 font-mono text-[10px] leading-relaxed text-(--fg)">{`curl -X POST https://threadei.com/api/admin/releases \\
   -H "Authorization: Bearer $ADMIN_RELEASE_CI_TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{"version":"1.1.0","releaseNotes":"Release v1.1.0"}'`}</pre>

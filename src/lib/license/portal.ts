@@ -270,7 +270,7 @@ export async function forceUnbindDeviceFromPortal(params: {
       throw new LicenseApiError(
         429,
         'ANNUAL_UNBIND_LIMIT_REACHED',
-        `You have reached the annual web force-unbind limit (${maxAnnual}/${maxAnnual} for ${currentYear}). Please deactivate directly inside Slack EI on your old machine or contact support to reset your unbind counter.`
+        `You have reached the annual web force-unbind limit (${maxAnnual}/${maxAnnual} for ${currentYear}). Please deactivate directly inside Thread EI on your old machine or contact support to reset your unbind counter.`
       )
     }
 

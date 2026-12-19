@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#5b3ba6" />
-  <path
-    d="M10 12.5a2.5 2.5 0 1 1 2.5 2.5H10v-2.5zm0 7a2.5 2.5 0 1 0 2.5-2.5H10v2.5zm12-7a2.5 2.5 0 1 0-2.5 2.5H22v-2.5zm0 7a2.5 2.5 0 1 1-2.5-2.5H22v2.5zM13.5 15h5v2h-5z"
-    fill="#ffffff"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="tei-a3-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5E3DC2" />
+      <stop offset="100%" stop-color="#28175C" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#tei-a3-bg)" />
+  <rect x="5" y="4" width="22" height="4" rx="2" fill="#FFFFFF" />
+  <rect x="5" y="24" width="22" height="4" rx="2" fill="#FFFFFF" />
+  <rect x="8" y="10" width="16" height="12" rx="2.5" fill="#38BDF8" />
+  <path d="M8 17.5L24 13.5" stroke="#331E72" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M22 12L27 10" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" />
 </svg>

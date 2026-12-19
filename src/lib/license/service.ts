@@ -159,7 +159,7 @@ export async function activateOnlineLicense(params: {
       throw new LicenseApiError(
         409,
         'DEVICE_LIMIT_REACHED',
-        `This license is already active on another device (${bound.machineIdShort}${bound.platform ? ` · ${bound.platform}` : ''}). Deactivate it in Slack EI on that device or unbind it in the Customer Portal.`
+        `This license is already active on another device (${bound.machineIdShort}${bound.platform ? ` · ${bound.platform}` : ''}). Deactivate it in Thread EI on that device or unbind it in the Customer Portal.`
       )
     }
 

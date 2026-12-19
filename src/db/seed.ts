@@ -9,7 +9,7 @@ async function main() {
     version: '1.0.0',
     publishedAt: new Date('2026-12-18T00:00:00.000Z'),
     minRequiredEdition: 'free',
-    releaseNotes: 'Initial Slack EI 1.0.0 release (Free / Basic / Pro editions).'
+    releaseNotes: 'Initial Thread EI 1.0.0 release (Free / Basic / Pro editions).'
   }
 
   await db

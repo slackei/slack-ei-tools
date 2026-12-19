@@ -5,7 +5,7 @@ import { Moon, Sun } from 'lucide-react'
 
 type Theme = 'light' | 'dark'
 
-const STORAGE_KEY = 'slack-ei-theme'
+const STORAGE_KEY = 'thread-ei-theme'
 
 function resolveCurrentTheme(): Theme {
   if (typeof document !== 'undefined') {

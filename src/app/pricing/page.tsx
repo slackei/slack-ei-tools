@@ -117,7 +117,7 @@ function PricingContent() {
         </h1>
         <p className="text-sm leading-relaxed text-(--fg-muted) sm:text-base">
           Instant license delivery via Stripe Checkout. Keep your activated version forever with 1
-          year of updates included—and unlock Slack EI in one click right after payment.
+          year of updates included—and unlock Thread EI in one click right after payment.
         </p>
       </div>
 

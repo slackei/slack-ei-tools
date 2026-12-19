@@ -19,7 +19,7 @@ export interface SignedLicenseCertificate {
   signature: string
 }
 
-const OFFLINE_TOKEN_PREFIX = 'SLACKEI1.'
+const OFFLINE_TOKEN_PREFIX = 'THREADEI1.'
 const KEY_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
 
 /**
@@ -100,10 +100,10 @@ function randomSegment(length: number): string {
 
 /**
  * Generates an unambiguous human-readable License Key:
- * e.g., SEI-PRO-8F3K-92MA-7Q1X or SEI-BASIC-4H9P-2X7M-K3W8
+ * e.g., TEI-PRO-8F3K-92MA-7Q1X or TEI-BASIC-4H9P-2X7M-K3W8
  */
 export function generateLicenseKey(edition: PaidEdition): string {
-  const prefix = edition === 'pro' ? 'SEI-PRO' : 'SEI-BASIC'
+  const prefix = edition === 'pro' ? 'TEI-PRO' : 'TEI-BASIC'
   return `${prefix}-${randomSegment(4)}-${randomSegment(4)}-${randomSegment(4)}`
 }
 

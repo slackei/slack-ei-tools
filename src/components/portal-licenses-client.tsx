@@ -202,7 +202,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `slack-ei-${offlineTarget.edition}-offline-license.txt`
+    a.download = `thread-ei-${offlineTarget.edition}-offline-license.txt`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -234,7 +234,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
           </div>
           <h2 className="mt-4 text-base font-semibold text-white">No Licenses Found Yet</h2>
           <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-(--fg-muted)">
-            We didn&apos;t find any Slack EI licenses linked to{' '}
+            We didn&apos;t find any Thread EI licenses linked to{' '}
             <strong className="text-(--fg)">{summary.user.email}</strong>. If you purchased with a
             different email address, sign out and sign in with that billing email.
           </p>
@@ -252,7 +252,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
           {summary.licenses.map((lic) => {
             const revealed = Boolean(revealedKeys[lic.id])
             const updatesDate = lic.updatesUntil.slice(0, 10)
-            const deepLink = `slackei://activate?key=${encodeURIComponent(lic.licenseKey)}`
+            const deepLink = `threadei://activate?key=${encodeURIComponent(lic.licenseKey)}`
             const renewPrice = lic.edition === 'pro' ? RENEW_PRO_PRICE : RENEW_BASIC_PRICE
 
             return (
@@ -334,7 +334,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
                           className="inline-flex items-center gap-1 rounded-md bg-(--accent)/15 px-2.5 py-1.5 text-xs font-medium text-(--accent) hover:bg-(--accent)/25"
                         >
                           <ExternalLink className="size-3.5" />
-                          Open in Slack EI
+                          Open in Thread EI
                         </a>
                       )}
                     </div>
@@ -392,7 +392,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
                         className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-(--border) bg-(--bg) px-3 py-1.5 text-xs font-medium text-(--fg) hover:border-(--accent)/60 hover:text-white"
                       >
                         <WifiOff className="size-3.5 text-(--accent-cyan)" />
-                        Air-Gapped Offline Token (SLACKEI1)
+                        Air-Gapped Offline Token (THREADEI1)
                       </button>
                     )}
                   </div>
@@ -487,8 +487,8 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
                       <HardDrive className="size-4 shrink-0 text-emerald-400" />
                       <span>
                         Seat available (<strong className="text-(--fg)">0 / 1</strong>). Paste your
-                        license key in Slack EI, click{' '}
-                        <strong className="text-(--fg)">Open in Slack EI</strong> above, or
+                        license key in Thread EI, click{' '}
+                        <strong className="text-(--fg)">Open in Thread EI</strong> above, or
                         generate an air-gapped offline token.
                       </span>
                     </div>
@@ -512,7 +512,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
                 <h3 className="text-base font-bold text-white">Force Unbind Active Device?</h3>
                 <p className="text-xs leading-relaxed text-(--fg-muted)">
                   If you still have access to your old computer, we recommend clicking{' '}
-                  <strong className="text-(--fg)">Deactivate</strong> inside Slack EI →
+                  <strong className="text-(--fg)">Deactivate</strong> inside Thread EI →
                   Configuration (that frees your seat immediately without using your annual web
                   force-unbind allowance).
                 </p>
@@ -570,8 +570,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
                 </h3>
                 <p className="text-xs text-(--fg-muted)">
                   Bind your 1/1 seat to an offline computer and generate a signed{' '}
-                  <code className="text-(--fg)">SLACKEI1.</code> token verified locally with
-                  Ed25519.
+                  <code className="text-(--fg)">THREADEI1.</code> token verified locally.
                 </p>
               </div>
               <button
@@ -593,7 +592,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
               <div className="space-y-3">
                 <div className="rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
                   Offline certificate signed and bound to your device! Copy or download the token
-                  below and paste it into Slack EI → Configuration → Plan &amp; License → Activate.
+                  below and paste it into Thread EI → Configuration → Plan &amp; License → Activate.
                 </div>
                 <textarea
                   readOnly
@@ -632,14 +631,14 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
               <form onSubmit={handleGenerateOfflineToken} className="space-y-3.5">
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-(--fg)">
-                    Full 64-Character Device Fingerprint (from Slack EI → Configuration)
+                    Full 64-Character Device Fingerprint (from Thread EI → Configuration)
                   </label>
                   <input
                     type="text"
                     required
                     value={offlineMachineId}
                     onChange={(e) => setOfflineMachineId(e.target.value)}
-                    placeholder="Paste full SHA-256 Machine ID copied from Slack EI..."
+                    placeholder="Paste full SHA-256 Machine ID copied from Thread EI..."
                     className="w-full rounded-lg border border-(--border) bg-(--bg) px-3 py-2 font-mono text-xs text-white placeholder:text-(--fg-muted)/50 focus:border-(--accent) focus:outline-none"
                   />
                 </div>
@@ -647,7 +646,7 @@ export function PortalLicensesClient({ initialData }: { initialData: PortalSumma
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
                     <label className="block text-xs font-medium text-(--fg)">
-                      Slack EI App Version
+                      Thread EI App Version
                     </label>
                     {summary.releases.length > 0 ? (
                       <select
