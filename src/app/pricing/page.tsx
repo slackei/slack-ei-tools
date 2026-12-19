@@ -43,10 +43,10 @@ const PLANS: PlanCard[] = [
     price: BASIC_PRICE,
     cadence: 'Perpetual license · 1st year of updates included',
     renewalNote: `Optional ${RENEW_BASIC_PRICE}/yr maintenance from Year 2 — or keep your current version forever.`,
-    tagline: 'Complete local backup for unlimited workspaces, private channels & DMs.',
+    tagline: 'Complete local backup for 1 Slack workspace — unlimited channels & DMs.',
     cta: `Buy Basic — ${BASIC_PRICE}`,
     features: [
-      'Unlimited Slack workspaces',
+      '1 connected Slack workspace',
       'Unlimited Public & Private channel exports',
       '1:1 Direct Messages & Group DMs export',
       '1 active device seat + self-service unbind',
@@ -60,14 +60,14 @@ const PLANS: PlanCard[] = [
     price: PRO_PRICE,
     cadence: 'Perpetual license · 1st year of updates included',
     renewalNote: `Optional ${RENEW_PRO_PRICE}/yr maintenance from Year 2 — or keep your current version forever.`,
-    tagline: 'Full Export + high-fidelity Cross-Workspace Message, Thread & File Import.',
+    tagline: 'Unlimited Slack workspaces + high-fidelity Cross-Workspace Message, Thread & File Import.',
     cta: `Buy Pro — ${PRO_PRICE}`,
     features: [
       'Everything in Basic included',
+      'Unlimited Slack workspaces (⌘1–⌘9 rail switching)',
       'Import messages & threads to target workspace',
       'Original sender impersonation & mention rewriting',
-      '2-stage attachment upload & idempotent ledger',
-      'Fail-fast diagnostic JSON & transient retries'
+      '2-stage attachment upload, idempotent ledger & diagnostics'
     ]
   }
 ]
