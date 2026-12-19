@@ -46,7 +46,18 @@ function getPrivateKeyPem(): string {
       'LICENSE_ED25519_PRIVATE_KEY_PEM is not configured. Run `npm run keys:generate` to create a keypair.'
     )
   }
-  return raw.replace(/\\n/g, '\n')
+
+  // Strip accidental outer straight or curly quotes from dashboard copy-paste
+  const unquoted = raw.replace(/^["“”'\s]+|["“”'\s]+$/g, '')
+  const normalized = unquoted.replace(/\\n/g, '\n').trim()
+
+  if (normalized.includes('BEGIN PRIVATE KEY')) {
+    return normalized
+  }
+
+  // Support raw base64 PKCS8 DER key body pasted without PEM headers
+  const base64Body = normalized.replace(/[^A-Za-z0-9+/=]/g, '')
+  return `-----BEGIN PRIVATE KEY-----\n${base64Body}\n-----END PRIVATE KEY-----`
 }
 
 export function signLicenseCertificate(
