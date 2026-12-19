@@ -210,7 +210,8 @@ export async function activateOnlineLicense(params: {
     machineId,
     issuedAt: now.toISOString(),
     // Perpetual license for the activated build; updates window is enforced at activation time
-    expiresAt: null
+    expiresAt: null,
+    updatesUntil: license.updatesUntil.toISOString()
   })
 
   return { certificate }

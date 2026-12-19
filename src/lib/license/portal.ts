@@ -456,7 +456,8 @@ export async function issueOfflineTokenFromPortal(params: {
     ...(user.name ? { customerName: user.name } : {}),
     machineId,
     issuedAt: now.toISOString(),
-    expiresAt: null
+    expiresAt: null,
+    updatesUntil: license.updatesUntil.toISOString()
   })
 
   return {

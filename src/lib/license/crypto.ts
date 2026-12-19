@@ -10,6 +10,7 @@ export interface LicenseCertificatePayload {
   machineId: string
   issuedAt: string
   expiresAt: string | null
+  updatesUntil?: string | null
 }
 
 export interface SignedLicenseCertificate {
@@ -34,7 +35,8 @@ export function canonicalizeCertificatePayload(payload: LicenseCertificatePayloa
     ...(payload.customerName !== undefined ? { customerName: payload.customerName } : {}),
     machineId: payload.machineId,
     issuedAt: payload.issuedAt,
-    expiresAt: payload.expiresAt
+    expiresAt: payload.expiresAt,
+    ...(payload.updatesUntil !== undefined ? { updatesUntil: payload.updatesUntil } : {})
   }
   return JSON.stringify(ordered)
 }
